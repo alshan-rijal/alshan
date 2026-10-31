@@ -3,12 +3,20 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(fileURLToPath(new URL('.', import.meta.url)), '..')
+// RetroMachine draws each keycap's 3D sides and the dialog card with box-shadow,
+// the one world on the site that earns it. It is exempt from the flat-shadow
+// ban; nothing else is.
+const exempt = [
+  join(root, 'src', 'components', 'RetroMachine.jsx'),
+  join(root, 'src', 'components', 'RetroMachine.css'),
+]
 const sourceEntries = readdirSync(join(root, 'src'), { recursive: true, withFileTypes: true })
 const paths = [
   join(root, 'index.html'),
   ...sourceEntries
     .filter((entry) => entry.isFile() && /\.(jsx?|css|json)$/.test(entry.name))
-    .map((entry) => join(entry.parentPath ?? join(root, 'src'), entry.name)),
+    .map((entry) => join(entry.parentPath ?? join(root, 'src'), entry.name))
+    .filter((path) => !exempt.includes(path)),
 ]
 const file = paths.map((path) => readFileSync(path, 'utf8')).join('\n')
 const html = readFileSync(join(root, 'index.html'), 'utf8')

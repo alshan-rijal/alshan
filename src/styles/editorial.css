@@ -54,6 +54,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'VT323';
+  src: url('/fonts/vt323-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --font-name: 'Syne', sans-serif;
   --bg: #f7f7f5;
@@ -536,82 +544,17 @@ html.intro-pending #root { visibility: hidden; }
 .link-button { border-bottom: 2px solid var(--line); padding-bottom: 0.2rem; font-weight: 500; }
 .link-button:hover, .link-button:focus-visible { border-color: var(--accent); color: var(--text); }
 
-.hero-panel {
+.hero-machine {
   position: relative;
   grid-column: 8 / 13;
-  border: 1px solid var(--text);
-  border-radius: 0;
-  background: var(--surface);
-  padding: var(--pad-lg);
-  max-height: 420px;
-  transition: transform 350ms cubic-bezier(.2,.8,.2,1);
 }
 
-.hero-panel::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  z-index: -1;
-  border: 1px solid var(--line-strong);
-  pointer-events: none;
-  transition: transform 350ms cubic-bezier(.2,.8,.2,1);
+/* the machine is wider than the old profile card, so it takes the full row
+   under the intro copy a little earlier than the rest of the page stacks */
+@media (max-width: 1099px) {
+  .hero-copy,
+  .hero-machine { grid-column: 1 / -1; }
 }
-
-.hero-panel:hover { transform: translateY(-6px); }
-.hero-panel:hover::before { transform: translate(12px, 12px); }
-.hero-panel .outline-logo path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw-tool 700ms ease-out forwards;
-}
-
-.ledger-row { position: relative; }
-.ledger-row::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 10px;
-  bottom: 10px;
-  width: 2px;
-  background: var(--accent);
-  transform: scaleY(0);
-  transform-origin: center;
-  transition: transform 250ms ease;
-}
-.ledger-row:hover::before,
-.ledger-row:focus-within::before { transform: scaleY(1); }
-.ledger-row:hover > span { color: var(--text); }
-
-.hero-panel-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 24px;
-  margin-bottom: 8px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.ledger {
-  border-top: 1px solid var(--line);
-  background: var(--surface);
-}
-
-.ledger-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 1rem;
-  align-items: center;
-  padding: 18px 24px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-
-.ledger-row:first-child { border-top: 0; }
-.ledger-row strong { color: var(--text); font-weight: 500; }
 .section-block {
   padding: clamp(4.5rem, 10vw, 8.75rem) 0;
   border-top: 1px solid var(--line);
@@ -1215,7 +1158,7 @@ html.intro-pending #root { visibility: hidden; }
 
 @media (max-width: 1023px) {
   .hero-copy { grid-column:1/-1; }
-  .hero-panel { grid-column:1/-1; }
+  .hero-machine { grid-column:1/-1; }
   .skills-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .contact-wrap { grid-template-columns:1fr; }
   .tools-intro, .tools-list { grid-column: 1 / -1; }
@@ -1238,7 +1181,7 @@ html.intro-pending #root { visibility: hidden; }
 @media (max-width: 639px) {
   .nav-inner { min-height: 60px; }
   .mobile-menu { inset: 60px 0 0; min-height: calc(100dvh - 60px); }
-  .hero-panel { padding: var(--pad-md); max-height: none; }
+  .hero-machine { width: 100%; }
   .about-layout, .skills-grid, .field-row, .timeline-item, .contact-wrap { grid-template-columns: 1fr; }
   .about-portrait { grid-column: auto; width: min(100%, 420px); }
   .about-content { grid-column: auto; }
@@ -1286,10 +1229,6 @@ html.intro-pending #root { visibility: hidden; }
   .tool-item:hover,
   .tool-item:focus-visible,
   .tool-item:active { transform: none; }
-  .hero-panel, .hero-panel::before { transition: none; }
-  .hero-panel:hover { transform: none; }
-  .hero-panel:hover::before { transform: none; }
-  .hero-panel .outline-logo path { animation: none; stroke-dashoffset: 0; }
   .tech-marquee { mask-image: none; overflow-x: auto; }
   .tech-marquee-viewport { overflow-x: auto; }
   .tech-marquee-track { animation: none; scroll-snap-type: x mandatory; }

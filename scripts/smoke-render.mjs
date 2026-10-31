@@ -73,8 +73,24 @@ try {
   if (!html.includes('<h2>Education</h2>')) {
     throw new Error('Education heading is missing.')
   }
-  if (!html.includes('Role') || !html.includes('MERN and Python') || !html.includes('Cloud') || !html.includes('Based in') || !html.includes('Itahari, Nepal')) {
-    throw new Error('Hero profile card rows are incomplete.')
+  const machineKeys = [
+    'PORTFOLIO.EXE',
+    'PROJECTS',
+    'ABOUT ME',
+    'TOOLKIT',
+    'FEATURED',
+    'EDUCATION',
+    'scrolls to the projects section',
+    'scrolls to the contact section',
+    'opens the download dialog',
+    'Download PDF',
+  ]
+  const missingKeys = machineKeys.filter((token) => !html.includes(token))
+  if (missingKeys.length) {
+    throw new Error(`Hero machine keys are incomplete: ${missingKeys.join(', ')}`)
+  }
+  if (html.includes('Based in')) {
+    throw new Error('Removed hero profile card remains.')
   }
 
   console.log(`Smoke render OK - ${html.length} chars, all sections, data and logo references present.`)

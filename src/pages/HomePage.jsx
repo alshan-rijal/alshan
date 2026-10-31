@@ -6,9 +6,10 @@ import education from '../data/education.json'
 import ProjectList from '../components/ProjectList'
 import SocialLinks from '../components/SocialLinks'
 import ToolsIndex from '../components/ToolsIndex'
-import { OutlineLogo } from '../components/OutlineLogo'
 import Portrait from '../components/Portrait'
 import TechMarquee from '../components/TechMarquee'
+import RetroMachine from '../components/RetroMachine'
+import { RESUME_FILENAME, RESUME_PATH } from '../config/resume'
 
 export default function HomePage() {
   const projectRows = useMemo(() => projects, [])
@@ -34,37 +35,14 @@ export default function HomePage() {
               <a className="button primary" href="#projects">
                 View projects
               </a>
-              <a className="link-button" href="/resume.pdf" download>
+              <a className="link-button" href={RESUME_PATH} download={RESUME_FILENAME}>
                 Download CV
               </a>
             </div>
           </div>
 
-          <aside className="hero-panel" aria-label="Profile details">
-            <div className="hero-panel-header">
-              <span>Profile</span>
-              {
-              <img src="/brand/logo.png" height="50" alt="Outline logo" className="outline-logo" />
-              }
-            </div>
-            <div className="ledger">
-            <div className="ledger-row">
-              <span>Role</span>
-              <strong>MERN and Python</strong>
-            </div>
-            <div className="ledger-row">
-              <span>Focus</span>
-              <strong>Cloud</strong>
-            </div>
-            <div className="ledger-row">
-              <span>Stack</span>
-              <strong>Python, MERN, AWS</strong>
-            </div>
-            <div className="ledger-row">
-              <span>Based in</span>
-              <strong>Itahari, Nepal</strong>
-            </div>
-            </div>
+          <aside className="hero-machine" aria-label="Portfolio machine">
+            <RetroMachine />
           </aside>
         </div>
       </section>

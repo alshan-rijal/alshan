@@ -31,5 +31,27 @@
     "githubUrl": "https://github.com/alshan-rijal/metamorph",
     "featured": true,
     "tone": "sky"
+  },
+    {
+    "id": "sahara",
+    "title": "Sahara Hospitality Suite",
+    "description": "CA modern Hotel ERP system designed to streamline hotel operations, manage reservations, handle guest records, track billing, and simplify day-to-day property management through a centralized platform.",
+    "image": "/images/projects/sahara.png",
+    "techStack": ["react", "tailwindcss", "typescript", "nodejs", "express", "mongodb"],
+    "liveUrl": "https://sahara.alshanrijal.com.np/",
+    "githubUrl": "https://github.com/alshan-rijal/Sahara-Hospitality-Suite",
+    "featured": true,
+    "tone": "sky"
+  },
+  {
+  "id": "sajha",
+    "title": "Sajha Pahal",
+    "description": "A full-stack civic tech platform built with Next.js, Supabase, and Leaflet for reporting local infrastructure issues, mapping problem-prone zones, and coordinating community action",
+    "image": "/images/projects/sajha.png",
+    "techStack": ["react","nextjs", "supabase", "leaflet", "tailwindcss", "typescript"],
+    "liveUrl": "demo-five-wheat-15.vercel.app/",
+    "githubUrl": "https://github.com/alshan-rijal/SOS-2026",
+    "featured": true,
+    "tone": "sky"
   }
 ]

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Manage Dashboard</title>
+
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    body,
+    body * {
+      cursor: auto !important;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 8% 10%, color-mix(in srgb, var(--accent-2) 24%, transparent), transparent 32%),
+        radial-gradient(circle at 92% 88%, color-mix(in srgb, var(--accent-1) 22%, transparent), transparent 30%),
+        linear-gradient(155deg, color-mix(in srgb, var(--bg-body) 82%, #05070b), var(--bg-body));
+    }
+
+    .panel-wrap {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 120px 20px 40px;
+      z-index: 1;
+    }
+
+    .auth-card {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 28px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 60px rgba(8, 12, 22, 0.32);
+    }
+
+    .auth-form,
+    .panel-form {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .auth-status,
+    .panel-status {
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: var(--text-sm);
+      min-height: 1.4em;
+    }
+
+    #admin-dashboard {
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 26px 72px rgba(8, 12, 22, 0.42);
+      padding: 20px;
+    }
+
+    .panel-header {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      line-height: 1.2;
+    }
+
+    .dashboard-topbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .manage-tab {
+      border: 1px solid var(--glass-border);
+      background: color-mix(in srgb, var(--glass-bg-light) 86%, transparent);
+      color: var(--text-secondary);
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm);
+    }
+
+    .manage-tab.is-active {
+      color: var(--text-primary);
+      border-color: color-mix(in srgb, var(--accent-1) 42%, var(--glass-border));
+      background: linear-gradient(130deg, color-mix(in srgb, var(--accent-1) 18%, transparent), color-mix(in srgb, var(--glass-bg-light) 92%, transparent));
+    }
+
+    .manage-section {
+      display: none;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      background: color-mix(in srgb, var(--glass-bg) 90%, transparent);
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .manage-section.is-active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: color-mix(in srgb, var(--glass-bg-light) 90%, transparent);
+    }
+
+    .stat-box p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .stat-box strong {
+      display: block;
+      margin-top: 4px;
+      font-size: var(--text-2xl);
+      color: var(--text-primary);
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .toolbar .glass-input {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .messages-list,
+    .project-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .msg-card,
+    .project-item {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid color-mix(in srgb, var(--accent-1) 18%, var(--glass-border));
+      background: color-mix(in srgb, var(--glass-bg-light) 88%, transparent);
+    }
+
+    .msg-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .msg-head h3,
+    .project-item h3 {
+      margin: 0;
+      color: var(--text-primary);
+      font-size: var(--text-xl);
+    }
+
+    .msg-head p,
+    .project-meta {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .msg-body {
+      margin: 8px 0 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      line-height: 1.6;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      background: var(--glass-bg-light);
+      border: 1px solid var(--glass-border);
+      padding: 12px;
+      border-radius: var(--radius-md);
+    }
+
+    .stack-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .stack-badge {
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+      background: color-mix(in srgb, var(--glass-bg-light) 90%, transparent);
+    }
+
+    .upload-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .upload-row input[type="file"] {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .project-image-preview,
+    .about-preview {
+      margin-top: 12px;
+      width: min(100%, 420px);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+      background: color-mix(in srgb, var(--glass-bg-light) 90%, transparent);
+    }
+
+    .project-image-preview img,
+    .about-preview img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      max-height: 280px;
+    }
+
+    .tech-builder {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .quick-tech {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tech-preview {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-height: 34px;
+    }
+
+    .tech-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: var(--text-xs);
+      color: var(--text-primary);
+      background: color-mix(in srgb, var(--glass-bg-light) 92%, transparent);
+    }
+
+    .tech-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      padding: 0;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 18px;
+      border: 1px dashed var(--glass-border);
+      border-radius: var(--radius-md);
+      background: color-mix(in srgb, var(--glass-bg-light) 86%, transparent);
+    }
+
+    .confirm-overlay {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(7, 10, 16, 0.46);
+      backdrop-filter: blur(6px);
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease;
+      padding: 20px;
+    }
+
+    .confirm-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .confirm-dialog {
+      width: min(96vw, 420px);
+      border-radius: calc(var(--radius-lg) + 4px);
+      border: 1px solid color-mix(in srgb, var(--accent-2) 38%, var(--glass-border));
+      background: color-mix(in srgb, var(--glass-bg) 95%, #0a0f16);
+      box-shadow: 0 18px 58px rgba(0, 0, 0, 0.45);
+      padding: 18px;
+      transform: translateY(18px) scale(0.97);
+      transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .confirm-overlay.is-open .confirm-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar .glass-input {
+        min-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="panel-wrap">
+    <section id="admin-auth-panel" class="glass-card auth-card">
+      <div class="panel-header" style="margin-bottom:8px;">
+        <p class="section-label">Protected Access</p>
+        <h1 class="panel-title">Manage Login</h1>
+        <p class="section-subtitle">Login to manage messages, projects, and About image content.</p>
+      </div>
+
+      <form id="admin-login-form" class="auth-form" novalidate>
+        <label for="admin-id" class="form-label">Admin ID</label>
+        <input id="admin-id" class="glass-input" type="text" placeholder="Enter admin ID" autocomplete="username" required>
+
+        <label for="admin-password" class="form-label">Password</label>
+        <input id="admin-password" class="glass-input" type="password" placeholder="Enter password" autocomplete="current-password" required>
+
+        <button type="submit" class="btn btn--primary" style="width:100%;justify-content:center;">Login</button>
+      </form>
+
+      <p id="auth-status" class="auth-status" aria-live="polite"></p>
+    </section>
+
+    <section id="admin-dashboard" class="glass-card" hidden>
+      <div class="panel-header">
+        <p class="section-label">Admin</p>
+        <h1 class="panel-title">Manage Dashboard</h1>
+        <p class="section-subtitle">One place to manage contact messages, project cards, and the About section image.</p>
+      </div>
+
+      <div class="dashboard-topbar">
+        <div class="tabs" role="tablist" aria-label="Manage sections">
+          <button type="button" class="manage-tab is-active" data-target="messages-section" role="tab" aria-selected="true">Messages</button>
+          <button type="button" class="manage-tab" data-target="projects-section" role="tab" aria-selected="false">Projects</button>
+          <button type="button" class="manage-tab" data-target="about-section" role="tab" aria-selected="false">About Image</button>
+        </div>
+        <button id="logout-admin" class="btn btn--ghost btn--sm" type="button">Logout</button>
+      </div>
+
+      <p id="panel-status" class="panel-status" aria-live="polite">Ready.</p>
+
+      <section id="messages-section" class="manage-section is-active" aria-label="Messages management">
+        <div class="stats">
+          <div class="stat-box">
+            <p>Total Messages</p>
+            <strong id="stat-total">0</strong>
+          </div>
+          <div class="stat-box">
+            <p>Today</p>
+            <strong id="stat-today">0</strong>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input id="message-search" class="glass-input" type="search" placeholder="Search name, email, subject, message">
+          <button id="refresh-messages" class="btn btn--ghost btn--sm" type="button">Refresh</button>
+          <button id="export-json" class="btn btn--primary btn--sm" type="button">Export JSON</button>
+        </div>
+
+        <div id="messages-empty" class="empty" hidden>No messages found.</div>
+        <div id="messages-list" class="messages-list"></div>
+      </section>
+
+      <section id="projects-section" class="manage-section" aria-label="Projects management">
+        <form id="project-form" class="panel-form" novalidate>
+          <div class="grid-2">
+            <div>
+              <label for="project-slot" class="form-label">Select Project</label>
+              <select id="project-slot" class="glass-input"></select>
+              <p class="project-meta" style="margin-top:6px;">Pick a project to edit, or create a new one.</p>
+              <div class="upload-row" style="margin-top:8px;">
+                <button id="add-project" type="button" class="btn btn--ghost btn--sm">+ Add New Project</button>
+                <button id="delete-project" type="button" class="btn btn--danger-soft btn--sm">Delete Selected</button>
+              </div>
+            </div>
+            <div>
+              <label for="project-category" class="form-label">Category</label>
+              <select id="project-category" class="glass-input">
+                <option value="python">Python</option>
+                <option value="mern">MERN</option>
+                <option value="cpp">C++</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="project-title" class="form-label">Project Title</label>
+          <input id="project-title" class="glass-input" type="text" placeholder="Project title" required>
+
+          <label for="project-description" class="form-label">Description</label>
+          <textarea id="project-description" class="glass-input" rows="3" placeholder="Short project description" required></textarea>
+
+          <label for="project-image" class="form-label">Image URL or Path</label>
+          <input id="project-image" class="glass-input" type="text" placeholder="assets/images/example.png or https://..." required>
+
+          <div class="upload-row">
+            <input id="project-image-file" class="glass-input" type="file" accept="image/*">
+            <button id="upload-project-image" type="button" class="btn btn--ghost btn--sm">Upload Local Image</button>
+          </div>
+
+          <div class="project-image-preview">
+            <img id="project-preview-image" src="assets/images/soon.webp" alt="Project image preview">
+          </div>
+
+          <label for="project-tech" class="form-label">Tech Stack (comma separated)</label>
+          <input id="project-tech" class="glass-input" type="text" placeholder="JavaScript, React, Node">
+
+          <div class="tech-builder">
+            <div class="quick-tech" aria-label="Quick add tech tags">
+              <button type="button" class="btn btn--ghost btn--sm js-tech-quick" data-tech="JavaScript">JavaScript</button>
+              <button type="button" class="btn btn--ghost btn--sm js-tech-quick" data-tech="React">React</button>
+              <button type="button" class="btn btn--ghost btn--sm js-tech-quick" data-tech="Node">Node</button>
+              <button type="button" class="btn btn--ghost btn--sm js-tech-quick" data-tech="Python">Python</button>
+              <button type="button" class="btn btn--ghost btn--sm js-tech-quick" data-tech="C++">C++</button>
+              <button type="button" class="btn btn--ghost btn--sm js-tech-quick" data-tech="Firebase">Firebase</button>
+            </div>
+            <div id="project-tech-preview" class="tech-preview" aria-live="polite"></div>
+          </div>
+
+          <label for="project-visit" class="form-label">Visit URL (optional)</label>
+          <input id="project-visit" class="glass-input" type="url" placeholder="https://example.com">
+
+          <div class="toolbar">
+            <button id="save-project" type="submit" class="btn btn--primary btn--sm">Save Project</button>
+            <button id="reset-project" type="button" class="btn btn--ghost btn--sm">Reset Default</button>
+          </div>
+        </form>
+
+        <p id="project-status" class="panel-status" aria-live="polite"></p>
+        <p class="project-meta">Use the cards below to quickly Edit or Delete each project.</p>
+        <div id="projects-list" class="project-list"></div>
+      </section>
+
+      <section id="about-section" class="manage-section" aria-label="About image management">
+        <form id="about-form" class="panel-form" novalidate>
+          <label for="about-image-url" class="form-label">About Image URL or Path</label>
+          <input id="about-image-url" class="glass-input" type="text" placeholder="assets/images/photo.jpeg or https://..." required>
+
+          <div class="upload-row">
+            <input id="about-image-file" class="glass-input" type="file" accept="image/*">
+            <button id="upload-about-image" type="button" class="btn btn--ghost btn--sm">Upload Local About Image</button>
+          </div>
+
+          <div class="toolbar">
+            <button id="save-about" type="submit" class="btn btn--primary btn--sm">Save About Image</button>
+          </div>
+        </form>
+
+        <p id="about-status" class="panel-status" aria-live="polite"></p>
+
+        <div class="about-preview">
+          <img id="about-preview-image" src="assets/images/photo.jpeg" alt="About image preview">
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="delete-confirm-overlay" class="confirm-overlay" hidden>
+    <div class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <h3 id="confirm-title">Delete Message?</h3>
+      <p id="confirm-text">This action is permanent. The message will be removed from Firestore.</p>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" type="button" class="btn btn--ghost btn--sm">Cancel</button>
+        <button id="confirm-delete" type="button" class="btn btn--danger-soft btn--sm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/firebase-config.js"></script>
+  <script type="module" src="js/manage-admin.js"></script>
+</body>
+</html>
